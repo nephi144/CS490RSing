@@ -1,0 +1,17 @@
+#info {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: white;
+  padding: 10px 0;
+  font-size: 18px;
+  border-bottom: 1px solid #ddd;
+  z-index: 1000;
+}
+body {
+  font-family: Arial, sans-serif;
+  padding: 20px;
+  padding-top: 90px;  /* ← 추가 */
+  text-align: center;
+}

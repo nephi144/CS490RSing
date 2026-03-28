@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Web Karaoke</title>
+<style>
+  body { font-family: Arial, sans-serif; padding: 20px; text-align: center; }
+  #wrap { position: relative; max-width: 900px; margin: 20px auto; }
+  #score { width: 100%; display: block; }
+  #overlay { position: absolute; top: 0; left: 0; pointer-events: none; }
+  #info { font-size: 18px; margin-top: 12px; }
+  #controls { margin-top: 12px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap; align-items:center; }
+  button, select { padding: 8px 14px; font-size: 16px; cursor: pointer; }
+  button:disabled { opacity: 0.6; cursor: not-allowed; }
+  audio { display: none; }
+  #debug { margin-top: 10px; font-size: 12px; color: #666; white-space: pre-wrap; text-align:left; max-width:900px; margin-left:auto; margin-right:auto;}
+  .pill { padding:6px 10px; border:1px solid #ddd; border-radius: 999px; font-size: 14px; }
+</style>
+<link rel="stylesheet" href="child.css">
+</head>
+
+<body>
+<h2>Web Karaoke Prototype</h2>
+
+<div id="controls">
+  <select id="songSel" class="pill">
+    <option value="Song0.musicxml">Song0.musicxml</option>
+    <option value="Song1.musicxml">Song1.musicxml</option>
+    <option value="Song2.musicxml">Song2.musicxml</option>
+    <option value="Song3.musicxml">Song3.musicxml</option>
+    <option value="Song4.musicxml">Song4.musicxml</option>
+  </select>
+
+  <select id="condSel" class="pill">
+    <option value="staff">Condition 1: Traditional Sheet (Control)</option>
+    <option value="contour">Condition 2: Pitch-Contour (Proposed)</option>
+  </select>
+
+  <button id="startBtn">Start</button>
+  <button id="stopBtn" disabled>Stop</button>
+</div>
+
+<audio id="bgm" src="child.mp3" preload="auto" crossorigin="anonymous"></audio>
+
+<div id="info">
+  Hz: <span id="pitch">-</span> |
+  Note: <span id="note">-</span> |
+  Cents: <span id="cents">-</span> |
+  Accuracy(avg): <span id="acc">0</span> |
+  InTune%: <span id="hit">0</span>
+</div>
+
+<div id="wrap">
+  <img id="score" src="child.png" alt="Score">
+  <canvas id="overlay"></canvas>
+</div>
+
+<div id="debug"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
